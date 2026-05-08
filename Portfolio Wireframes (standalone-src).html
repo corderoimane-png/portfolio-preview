@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Imane Cordero — Portfolio Wireframes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Kalam:wght@300;400;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    /* App chrome around the canvas */
+    html, body { height: 100%; }
+    body { margin: 0; background: #d9d4c8; font-family: "Inter", system-ui, sans-serif; }
+    #root { width: 100vw; height: 100vh; }
+
+    /* Canvas overrides */
+    .dc-canvas { background: #d9d4c8 !important; }
+
+    /* Caption bar above each artboard */
+    .wf-caption {
+      display: flex; align-items: baseline; gap: 14px;
+      padding: 0 4px 6px;
+      font-family: "Inter", sans-serif;
+    }
+    .wf-caption .num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+      padding: 3px 8px; background: #1a1a1a; color: #f6f3ec;
+    }
+    .wf-caption .name {
+      font-family: "Fraunces", serif;
+      font-size: 24px; letter-spacing: -0.02em; font-weight: 500; color: #1a1a1a;
+    }
+    .wf-caption .desc { font-size: 13px; color: #4a4a4a; }
+  </style>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="design-canvas.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+  <!-- v1 must load first; defines shared helpers (SecRule, Dot, ArrowDoodle, SketchDefs) on window -->
+  <script type="text/babel" src="wf-v1-gridlines.jsx"></script>
+  <script type="text/babel" src="wf-v2-floating.jsx"></script>
+  <script type="text/babel" src="wf-v3-index.jsx"></script>
+  <script type="text/babel" src="wf-v4-bold.jsx"></script>
+  <script type="text/babel" src="wf-v5-remix.jsx"></script>
+
+  <script type="text/babel" data-presets="env,react">
+    const { useEffect } = React;
+    const {
+      DesignCanvas, DCSection, DCArtboard,
+      TweaksPanel, useTweaks, TweakSection, TweakColor, TweakRadio, TweakToggle,
+      WireframeV1, WireframeV2, WireframeV3, WireframeV4, WireframeV5,
+    } = window;
+
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "accent": "#2a44ff",
+      "paperTone": "warm",
+      "showAnnotations": true,
+      "wobble": true
+    }/*EDITMODE-END*/;
+
+    function App() {
+      const [t, setT] = useTweaks(TWEAK_DEFAULTS);
+
+      // Apply tweak values to CSS variables
+      useEffect(() => {
+        const r = document.documentElement.style;
+        r.setProperty("--accent", t.accent);
+
+        const tones = {
+          warm:  { paper: "#f6f3ec", paper2: "#efeae0", canvas: "#e8e3d8", page: "#d9d4c8" },
+          cool:  { paper: "#f0f2f5", paper2: "#e7eaef", canvas: "#dde1e8", page: "#cfd4dd" },
+          bone:  { paper: "#f4efe5", paper2: "#ebe4d4", canvas: "#dfd6c2", page: "#cfc5ad" },
+          mono:  { paper: "#f4f4f4", paper2: "#ececec", canvas: "#e0e0e0", page: "#d2d2d2" },
+        };
+        const c = tones[t.paperTone] || tones.warm;
+        r.setProperty("--paper", c.paper);
+        r.setProperty("--paper-2", c.paper2);
+        document.body.style.background = c.page;
+
+        // Toggle annotations
+        document.querySelectorAll(".wf .anno").forEach(el => {
+          el.style.display = t.showAnnotations ? "" : "none";
+        });
+
+        // Wobble filter on/off
+        const w = t.wobble ? "url(#wobble)" : "none";
+        document.querySelectorAll(".wf .sketch, .wf .sketch-thick, .wf .sketch-dash, .wf .pill, .wf .ph, .wf .btn, .wf .blob, .wf .topnav, .wf .rule, .wf .rule-thick").forEach(el => {
+          el.style.filter = w;
+        });
+      });
+
+      const Caption = ({ num, name, desc }) => (
+        <div className="wf-caption">
+          <span className="num">{num}</span>
+          <span className="name">{name}</span>
+          <span className="desc">— {desc}</span>
+        </div>
+      );
+
+      // Each artboard renders a captioned wireframe
+      const Wrap = ({ Component, num, name, desc }) => (
+        <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "transparent" }}>
+          <Caption num={num} name={name} desc={desc} />
+          <div style={{ flex: 1, minHeight: 0, overflow: "hidden" }}>
+            <Component />
+          </div>
+        </div>
+      );
+
+      const W = 1280;
+      const H = 3400;
+
+      return (
+        <>
+          <DesignCanvas title="Imane Cordero · Portfolio Wireframes" subtitle="One-page approaches · mid-fi · click any frame to focus">
+            <DCSection id="remix" title="V5 · Remix — your edit">
+              <DCArtboard id="v5" label="V5 · Desktop · 1280" width={W} height={H + 1800}>
+                <Wrap Component={WireframeV5} num="V5" name="Remix" desc="desktop" />
+              </DCArtboard>
+              <DCArtboard id="v5-tablet" label="V5 · Tablet · 768" width={768} height={H + 2400}>
+                <Wrap Component={WireframeV5} num="V5" name="Tablet" desc="768px" />
+              </DCArtboard>
+              <DCArtboard id="v5-mobile" label="V5 · Mobile · 430" width={430} height={H + 3600}>
+                <Wrap Component={WireframeV5} num="V5" name="Mobile" desc="430px" />
+              </DCArtboard>
+            </DCSection>
+            <DCSection id="row" title="Original four directions">
+              <DCArtboard id="v1" label="V1 · Gridlines" width={W} height={H}>
+                <Wrap Component={WireframeV1} num="V1" name="Gridlines" desc="editorial 12-col, asymmetric, year-rail timeline" />
+              </DCArtboard>
+
+              <DCArtboard id="v2" label="V2 · Floating" width={W} height={H + 200}>
+                <Wrap Component={WireframeV2} num="V2" name="Floating" desc="modular cards, soft rotations, moodboard energy" />
+              </DCArtboard>
+
+              <DCArtboard id="v3" label="V3 · Index" width={W} height={H - 200}>
+                <Wrap Component={WireframeV3} num="V3" name="Index" desc="sticky left-rail navigator, dense content stream" />
+              </DCArtboard>
+
+              <DCArtboard id="v4" label="V4 · Bold Rule" width={W} height={H + 100}>
+                <Wrap Component={WireframeV4} num="V4" name="Bold Rule" desc="brutalist softness, thick rules, giant numbers" />
+              </DCArtboard>
+            </DCSection>
+          </DesignCanvas>
+
+          <TweaksPanel title="Tweaks">
+            <TweakSection title="Accent">
+              <TweakColor
+                label="accent color"
+                value={t.accent}
+                onChange={(v) => setT("accent", v)}
+                options={["#2a44ff", "#ff6f5e", "#a777ff", "#9bd732", "#1a1a1a"]}
+              />
+              <div style={{ fontSize: 11, color: "#888", marginTop: 6, fontFamily: "Inter" }}>
+                cobalt · coral · lavender · lime · mono
+              </div>
+            </TweakSection>
+            <TweakSection title="Paper">
+              <TweakRadio
+                label="paper tone"
+                value={t.paperTone}
+                onChange={(v) => setT("paperTone", v)}
+                options={[
+                  { value: "warm", label: "warm" },
+                  { value: "cool", label: "cool" },
+                  { value: "bone", label: "bone" },
+                  { value: "mono", label: "mono" },
+                ]}
+              />
+            </TweakSection>
+            <TweakSection title="Sketch">
+              <TweakToggle label="margin annotations" value={t.showAnnotations} onChange={(v) => setT("showAnnotations", v)} />
+              <TweakToggle label="hand-drawn wobble" value={t.wobble} onChange={(v) => setT("wobble", v)} />
+            </TweakSection>
+          </TweaksPanel>
+        </>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>

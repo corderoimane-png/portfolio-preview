@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Imane Cordero — Portfolio Wireframe · V5 Remix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Kalam:wght@300;400;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & page ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: #d9d4c8;
+      color: #1a1a1a;
+      font-family: "Kalam", "Caveat", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    #root { width: 100%; }
+
+    /* ── CSS variables ─────────────────────────────────────────── */
+    :root {
+      --paper:       #f6f3ec;
+      --paper-2:     #efeae0;
+      --ink:         #1a1a1a;
+      --ink-soft:    #4a4a4a;
+      --ink-faint:   #9a958c;
+      --rule:        #2a2a2a;
+      --accent:      #2a44ff;
+      --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+
+    /* ── Artboard surface ──────────────────────────────────────── */
+    .wf {
+      width: 100%;
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 600px at 80% -10%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 60%),
+        repeating-linear-gradient(0deg, transparent 0 23px, rgba(0,0,0,0.025) 23px 24px),
+        var(--paper);
+      color: var(--ink);
+      padding: 56px 64px 80px;
+      font-family: "Kalam", "Caveat", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.45;
+      position: relative;
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .wf::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      opacity: 0.55;
+    }
+
+    /* ── Typography helpers ────────────────────────────────────── */
+    .wf .hand   { font-family: "Caveat", "Kalam", cursive; }
+    .wf .mono   { font-family: "JetBrains Mono", "Courier New", monospace; letter-spacing: -0.01em; }
+    .wf .sans   { font-family: "Inter", system-ui, sans-serif; letter-spacing: -0.01em; }
+
+    /* ── Sketchy borders ───────────────────────────────────────── */
+    .wf .sketch       { filter: url(#wobble); border: 1.5px solid var(--ink); }
+    .wf .sketch-thick { filter: url(#wobble); border: 3px solid var(--ink); }
+    .wf .sketch-dash  { filter: url(#wobble); border: 1.5px dashed var(--ink); }
+
+    /* ── Placeholder hatching ──────────────────────────────────── */
+    .wf .hatch {
+      background-image: repeating-linear-gradient(-45deg, rgba(0,0,0,0.12) 0 1.5px, transparent 1.5px 8px);
+    }
+
+    /* ── Accent fills ──────────────────────────────────────────── */
+    .wf .accent-bg      { background: var(--accent); color: var(--paper); }
+    .wf .accent-soft-bg { background: var(--accent-soft); }
+    .wf .accent-ink     { color: var(--accent); }
+
+    /* ── Label ─────────────────────────────────────────────────── */
+    .wf .label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .wf .scribble {
+      font-family: "Caveat", cursive;
+      color: var(--ink-soft);
+      font-size: 18px;
+      transform: rotate(-1.5deg);
+      display: inline-block;
+    }
+
+    /* ── Section rule ──────────────────────────────────────────── */
+    .wf .secrule {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin: 56px 0 22px;
+    }
+    .wf .secrule .num  { font-family: "JetBrains Mono", monospace; font-size: 12px; }
+    .wf .secrule .ttl  { font-family: "Inter", sans-serif; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; }
+    .wf .secrule .line { flex: 1; height: 1.5px; background: var(--ink); filter: url(#wobble); }
+
+    /* ── Pill / tag ────────────────────────────────────────────── */
+    .wf .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border: 1.4px solid var(--ink);
+      border-radius: 999px;
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 13px;
+      background: var(--paper);
+      filter: url(#wobble);
+    }
+
+    /* ── Image placeholder ─────────────────────────────────────── */
+    .wf .ph {
+      position: relative;
+      border: 1.5px solid var(--ink);
+      background: var(--paper-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Caveat", cursive;
+      color: var(--ink-soft);
+      font-size: 18px;
+      filter: url(#wobble);
+    }
+    .wf .ph::before {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(to top right, transparent calc(50% - 0.6px), rgba(0,0,0,0.18), transparent calc(50% + 0.6px)),
+        linear-gradient(to top left,  transparent calc(50% - 0.6px), rgba(0,0,0,0.18), transparent calc(50% + 0.6px));
+      pointer-events: none;
+    }
+    .wf .ph > span {
+      position: relative;
+      z-index: 1;
+      background: var(--paper-2);
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+
+    /* ── Rules ─────────────────────────────────────────────────── */
+    .wf .rule       { border: 0; border-top: 1.5px solid var(--ink); margin: 0; filter: url(#wobble); }
+    .wf .rule-thick { border: 0; border-top: 3px solid var(--ink); margin: 0; filter: url(#wobble); }
+    .wf .rule-thin  { border: 0; border-top: 1px solid var(--ink-faint); margin: 0; }
+
+    /* ── Annotations ───────────────────────────────────────────── */
+    .wf .anno {
+      position: absolute;
+      font-family: "Caveat", cursive;
+      font-size: 16px;
+      color: var(--accent);
+      line-height: 1.15;
+      max-width: 180px;
+      transform: rotate(-2deg);
+    }
+    .wf .anno svg { display: block; margin-bottom: 4px; }
+
+    /* ── Buttons ───────────────────────────────────────────────── */
+    .wf .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      filter: url(#wobble);
+      cursor: pointer;
+    }
+    .wf .btn:hover    { background: var(--paper-2); }
+    .wf .btn.primary  { background: var(--ink); color: var(--paper); }
+    .wf .btn.accent   { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+    /* ── Display type ──────────────────────────────────────────── */
+    .wf .display {
+      font-family: "Fraunces", "Times New Roman", serif;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 0.92;
+    }
+    .wf .display-italic { font-style: italic; }
+
+    /* ── Nav ───────────────────────────────────────────────────── */
+    .wf .topnav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      border-radius: 999px;
+      filter: url(#wobble);
+      font-family: "Inter", sans-serif;
+      font-size: 13px;
+    }
+    .wf .topnav .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      display: inline-block; margin-right: 8px;
+    }
+
+    /* ── Grid ──────────────────────────────────────────────────── */
+    .wf .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+
+    /* ── Utilities ─────────────────────────────────────────────── */
+    .wf .row    { display: flex; }
+    .wf .col    { display: flex; flex-direction: column; }
+    .wf .gap-8  { gap: 8px; }  .wf .gap-12 { gap: 12px; }
+    .wf .gap-16 { gap: 16px; } .wf .gap-24 { gap: 24px; }
+    .wf .gap-32 { gap: 32px; } .wf .gap-48 { gap: 48px; }
+    .wf .center { display: flex; align-items: center; justify-content: center; }
+    .wf .spread { display: flex; align-items: center; justify-content: space-between; }
+    .wf .muted  { color: var(--ink-soft); }
+    .wf .faint  { color: var(--ink-faint); }
+    .wf .small  { font-size: 13px; }
+    .wf .tiny   { font-size: 11px; }
+
+    /* ── Responsive — container queries ───────────────────────── */
+    @container (max-width: 900px) {
+      .wf { padding: 32px 28px 56px; font-size: 15px; }
+      .wf .hero-stack { height: auto !important; display: flex; flex-direction: column; gap: 16px; align-items: stretch; }
+      .wf .hero-stack > * { position: static !important; transform: rotate(0) !important; width: auto !important; left: auto !important; top: auto !important; right: auto !important; }
+      .wf .hero-stack .ph, .wf .hero-stack img { max-width: 220px; align-self: center; }
+      .wf .hero-stack .anno { display: none; }
+      .wf .grid12 { grid-template-columns: repeat(6, 1fr) !important; }
+      .wf .grid12 > * { grid-column: span 6 !important; }
+      .wf .topnav { width: auto !important; flex-wrap: wrap; gap: 10px 14px; border-radius: 18px; }
+      .wf .grid12 .ph { min-height: 200px; }
+      .wf .process-row { flex-wrap: wrap; }
+      .wf .process-row > * { flex-basis: calc(50% - 12px); }
+      .wf .display { font-size: clamp(28px, 6cqi, 64px) !important; }
+      .wf .stat-row { flex-direction: column; }
+      .wf .row { flex-wrap: wrap; }
+    }
+
+    @container (max-width: 560px) {
+      .wf { padding: 24px 18px 48px; }
+      .wf .topnav .dot { display: none; }
+      .wf .grid12 { display: flex !important; flex-direction: column; gap: 14px; }
+      .wf .grid12 > * { grid-column: auto !important; }
+      .wf .secrule { margin: 32px 0 16px; }
+      .wf .secrule .ttl { font-size: 11px; }
+      .wf .display { font-size: clamp(26px, 9cqi, 48px) !important; }
+      .wf .ph { min-height: 140px; }
+      .wf .process-row > * { flex-basis: 100%; }
+      .wf .btn { font-size: 12px; padding: 8px 12px; }
+      .wf img[alt="Imane"] { width: 180px !important; height: 200px !important; }
+      .wf .row.gap-32, .wf .row.gap-24, .wf .row.gap-16 { flex-direction: column; align-items: stretch; gap: 14px; }
+      .wf .col.gap-32 { gap: 18px; }
+    }
+
+    /* ── Case study expand/collapse animation ──────────────────── */
+    .case-study-body {
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  </style>
+
+  <!-- React 18 + Babel -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" data-presets="env,react">
+    const { useState, useCallback } = React;
+
+    /* ── SVG sketch filter (mounted once) ──────────────────────── */
+    const SketchDefs = () => (
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <defs>
+          <filter id="wobble">
+            <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="3" />
+            <feDisplacementMap in="SourceGraphic" scale="1.6" />
+          </filter>
+        </defs>
+      </svg>
+    );
+
+    /* ── Shared helpers ─────────────────────────────────────────── */
+    const SecRule = ({ num, title }) => (
+      <div className="secrule">
+        <span className="num">{num}</span>
+        <span className="ttl">{title}</span>
+        <span className="line" />
+      </div>
+    );
+
+    const ArrowDoodle = ({ d = "M2,2 C 18,8 28,18 44,28", flip }) => (
+      <svg width="60" height="36" viewBox="0 0 60 36"
+        style={{ transform: flip ? "scaleX(-1)" : "none", width: "66px" }}>
+        <path d={d} stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+        <path d="M40,24 L46,30 L38,32" stroke="currentColor" strokeWidth="1.4" fill="none"
+          strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+
+    const Dot = ({ filled = true, size = 10, color = "var(--ink)" }) => (
+      <span style={{
+        width: size, height: size, borderRadius: "50%",
+        border: `1.5px solid ${color}`,
+        background: filled ? color : "transparent",
+        display: "inline-block", flexShrink: 0,
+      }} />
+    );
+
+    /* ── Project data ───────────────────────────────────────────── */
+    const PROJECTS = [
+      {
+        idx: "01", title: "Member Portal", type: "CCPA · Internal", role: "Lead Designer",
+        impact: "Re-imagined the operator console for a fintech ops team. -34% time-to-resolve.",
+        tags: ["Research", "Systems", "B2B", "2026"],
+        flip: false,
+        year: "2026", duration: "Currently working on it",
+        problem: "Ops team juggling 6 disconnected tools — every escalation meant 4 tabs and 2 spreadsheets.",
+        process: "Diary studies, shadowing, journey map, 18 prototypes — narrowed to one console pattern.",
+        research: "12 ops, 4 leads, 2 weeks of fly-on-the-wall observation across 3 shifts.",
+        solution: "Single context-aware console · keyboard-first · contextual right-rail · undo as a primary action.",
+        outcomes: [
+          ["-34%", "time to resolve"],
+          ["+22",  "NPS lift"],
+          ["100%", "ops team adoption"],
+          ["6→1",  "tools consolidated"],
+        ],
+      },
+      {
+        idx: "02", title: "Vega Onboarding", type: "Consumer · Mobile", role: "UX + PO",
+        impact: "Onboarding flow that respects messy realities. +38% activation, halved drop-off.",
+        tags: ["Mobile", "Onboarding", "2023"],
+        flip: true,
+        year: "2023", duration: "4 months",
+        problem: "First-time users dropped 62% before the first transaction.",
+        process: "5-day design sprint, 3 prototypes A/B'd, weekly usability.",
+        research: "8 first-timers, 4 power users, drop-off funnel analysis.",
+        solution: "Stepped onboarding with 'do it later' as a first-class option, single primary action per screen.",
+        outcomes: [
+          ["+38%", "activation"],
+          ["-50%", "drop-off at step 2"],
+          ["-28%", "support tickets"],
+          ["#1",   "rated new feature"],
+        ],
+      },
+      {
+        idx: "03", title: "Atlas Design System", type: "Platform · DS", role: "DS Lead",
+        impact: "A token-driven system that 11 squads ship from. 80+ components, 4 themes.",
+        tags: ["Systems", "Tokens", "Platform"],
+        flip: false,
+        year: "2022→", duration: "ongoing",
+        problem: "Four product surfaces, four divergent visual languages, one increasingly angry brand team.",
+        process: "Audit → token spec → governance model → contribution flow.",
+        research: "Cross-team interviews, component drift audit, weekly office hours.",
+        solution: "Tokens-first system, governed contribution, semantic naming, dark/light/print themes.",
+        outcomes: [
+          ["11",   "squads adopted"],
+          ["80+",  "components"],
+          ["-60%", "time to ship a screen"],
+          ["4",    "themes"],
+        ],
+      },
+      {
+        idx: "04", title: "Pulse Analytics", type: "B2B · Analytics", role: "Product Designer",
+        impact: "Real-time dashboard rebuilt around the question 'what changed?'. +52% weekly active.",
+        tags: ["Analytics", "Dashboards", "2023"],
+        flip: true,
+        year: "2023", duration: "5 months",
+        problem: "Stakeholders had data fatigue — 40 charts, no story.",
+        process: "Card sort, top-tasks survey, 4 prototype rounds.",
+        research: "15 stakeholders across 3 BUs · weekly check-ins.",
+        solution: "One headline metric · contextual delta · drill-down on demand.",
+        outcomes: [
+          ["+52%", "weekly active"],
+          ["-40%", "time-to-insight"],
+          ["3",    "BUs onboarded"],
+          ["4",    "prototype rounds"],
+        ],
+      },
+      {
+        idx: "05", title: "Field Companion", type: "Mobile · Logistics", role: "UX Designer",
+        impact: "Offline-first companion app for field technicians. Adopted across 600+ techs.",
+        tags: ["Mobile", "Offline", "2022"],
+        flip: false,
+        year: "2022", duration: "7 months",
+        problem: "Techs in basements, no signal, paper forms re-keyed at HQ.",
+        process: "Ride-alongs, contextual inquiry, 3 pilot waves.",
+        research: "22 ride-alongs across 4 regions.",
+        solution: "Offline-first capture · queued sync · large hit-targets · gloves-friendly.",
+        outcomes: [
+          ["600+", "techs"],
+          ["-75%", "paper"],
+          ["+28",  "NPS from the field"],
+          ["3",    "pilot waves"],
+        ],
+      },
+    ];
+
+    /* ── WireframeV5 ────────────────────────────────────────────── */
+    function WireframeV5() {
+      const [openSet, setOpenSet] = useState(() => new Set(["01"]));
+
+      const toggle = useCallback((idx) => {
+        setOpenSet((prev) => {
+          const next = new Set(prev);
+          if (next.has(idx)) next.delete(idx);
+          else next.add(idx);
+          return next;
+        });
+      }, []);
+
+      const Card = ({ children, rot = 0, style = {}, dashed = false }) => (
+        <div
+          className={dashed ? "sketch-dash" : "sketch"}
+          style={{
+            background: "var(--paper)",
+            padding: 18,
+            boxShadow: "6px 6px 0 rgba(0,0,0,0.08)",
+            transform: `rotate(${rot}deg)`,
+            ...style,
+          }}
+        >
+          {children}
+        </div>
+      );
+
+      return (
+        <div className="wf">
+          <SketchDefs />
+
+          {/* ── NAV (from V2) ──────────────────────────────────── */}
+          <div className="row" style={{ justifyContent: "center", marginBottom: 28 }}>
+            <div className="topnav" style={{ width: 600 }}>
+              <span className="hand" style={{ fontSize: 18 }}>imane.</span>
+              <span><span className="dot" /> intro</span>
+              <span className="muted">about</span>
+              <span className="muted">work</span>
+              <span className="muted">process</span>
+              <span className="muted">contact</span>
+              <span className="btn accent" style={{ padding: "4px 12px", fontSize: 12 }}>say hi</span>
+            </div>
+          </div>
+
+          {/* ── HERO (from V2 Floating) ────────────────────────── */}
+          <div className="hero-stack" style={{ position: "relative", height: 460 }}>
+            <Card rot={-1.5} style={{ position: "absolute", top: 20, left: 0, width: 540 }}>
+              <div className="label">001 · who</div>
+              <div className="display" style={{ fontSize: 64, marginTop: 10 }}>
+                Imane <span className="display-italic accent-ink">Cordero</span>
+              </div>
+              <div className="sans" style={{ fontSize: 16, marginTop: 8, color: "var(--ink-soft)" }}>
+                UX/UI Designer &amp; Product Owner · based in Toronto
+              </div>
+            </Card>
+
+            <Card rot={1.6} style={{ position: "absolute", top: 80, left: 555, width: 320 }}>
+              <div className="hand" style={{ fontSize: 22, lineHeight: 1.3 }}>
+                "Designing intuitive digital experiences through strategy, systems thinking, and human-centered design."
+              </div>
+            </Card>
+
+            <div style={{ position: "absolute", top: 0, right: 24, transform: "rotate(3deg)" }}>
+              <img
+                src="assets/portrait.png"
+                alt="Imane"
+                style={{ width: 240, height: 260, objectFit: "contain", display: "block", filter: "url(#wobble)" }}
+              />
+              <div className="hand small muted" style={{ textAlign: "center", marginTop: 6 }}>— mid-laugh, 2025</div>
+            </div>
+
+            <Card rot={-2.2} style={{ position: "absolute", top: 280, left: 70, width: 200, padding: "12px 16px" }}>
+              <div className="row gap-8" style={{ alignItems: "center" }}>
+                <Dot color="var(--accent)" />
+                <span className="sans small">currently available</span>
+              </div>
+            </Card>
+
+            <Card rot={2} style={{ position: "absolute", top: 290, left: 320, width: 220, padding: "12px 16px" }}>
+              <div className="sans small">↓ scroll, or</div>
+              <div className="row gap-8" style={{ marginTop: 6 }}>
+                <span className="btn primary" style={{ padding: "6px 12px", fontSize: 12 }}>see work</span>
+                <span className="btn" style={{ padding: "6px 12px", fontSize: 12 }}>email</span>
+              </div>
+            </Card>
+
+            <div className="anno" style={{ top: 200, left: 250, color: "var(--accent)" }}>
+              <ArrowDoodle d="M2,32 C 18,22 30,10 50,2" />
+              cards drift on cursor-parallax
+            </div>
+          </div>
+
+          {/* ── ABOUT (from V1) ────────────────────────────────── */}
+          <SecRule num="02" title="about" />
+          <div className="grid12">
+            <div style={{ gridColumn: "2 / span 6" }}>
+              <p className="sans" style={{ fontSize: 19, lineHeight: 1.5, fontWeight: 300, margin: 0 }}>
+                I'm a product-minded designer who lives at the intersection of{" "}
+                <span className="accent-ink">research, systems &amp; delivery</span>. I work closely with
+                engineering and PM to ship interfaces that are clear, calm and commercially honest —
+                balancing what users need with what the business has to prove.
+              </p>
+              <p className="sans" style={{ fontSize: 19, lineHeight: 1.5, fontWeight: 300, marginTop: 16 }}>
+                Lately: design systems at scale, AI-assisted workflows, and pulling product squads
+                through messy 0→1 work.
+              </p>
+            </div>
+            <div style={{ gridColumn: "9 / span 4" }} className="grid12">
+              {[
+                ["05+", "years designing"],
+                ["5",   "industries"],
+                ["10+", "products shipped"],
+                ["12",  "squads led"],
+              ].map(([n, l]) => (
+                <div key={l} style={{ gridColumn: "span 6" }} className="sketch">
+                  <div style={{ padding: "16px 14px" }}>
+                    <div className="display" style={{ fontSize: 44 }}>{n}</div>
+                    <div className="label">{l}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* ── SELECTED WORK (from V1, alternating L/R) ──────── */}
+          <SecRule num="03" title="selected work / 03 of 12" />
+          <div className="col gap-32" style={{ marginTop: 8 }}>
+            {PROJECTS.map((p) => {
+              const isOpen = openSet.has(p.idx);
+              return (
+                <div key={p.idx} className="grid12" style={{ alignItems: "start" }}>
+                  {/* ── Project row (image + info) ── */}
+                  {!p.flip && (
+                    <>
+                      <div style={{ gridColumn: "1 / span 6", minHeight: 240 }} className="ph">
+                        <span>{p.title} · 16:10 hero</span>
+                      </div>
+                      <div style={{ gridColumn: "8 / span 5" }}>
+                        <div className="mono small muted">project · {p.idx}</div>
+                        <div className="display" style={{ fontSize: 38, marginTop: 6 }}>{p.title}</div>
+                        <div className="label" style={{ marginTop: 6 }}>{p.type} — {p.role}</div>
+                        <p className="sans" style={{ fontSize: 16, lineHeight: 1.5, marginTop: 12, color: "var(--ink-soft)" }}>{p.impact}</p>
+                        <div className="row gap-8" style={{ marginTop: 14, flexWrap: "wrap" }}>
+                          {p.tags.map((t) => <span key={t} className="pill" style={{ padding: "3px 10px", fontSize: 11 }}>{t}</span>)}
+                        </div>
+                        <div className="row gap-12" style={{ marginTop: 18 }}>
+                          <span className="btn" onClick={() => toggle(p.idx)}>
+                            {isOpen ? "− collapse" : "read case study →"}
+                          </span>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                  {p.flip && (
+                    <>
+                      <div style={{ gridColumn: "1 / span 5" }}>
+                        <div className="mono small muted">project · {p.idx}</div>
+                        <div className="display" style={{ fontSize: 38, marginTop: 6 }}>{p.title}</div>
+                        <div className="label" style={{ marginTop: 6 }}>{p.type} — {p.role}</div>
+                        <p className="sans" style={{ fontSize: 16, lineHeight: 1.5, marginTop: 12, color: "var(--ink-soft)" }}>{p.impact}</p>
+                        <div className="row gap-8" style={{ marginTop: 14, flexWrap: "wrap" }}>
+                          {p.tags.map((t) => <span key={t} className="pill" style={{ padding: "3px 10px", fontSize: 11 }}>{t}</span>)}
+                        </div>
+                        <div className="row gap-12" style={{ marginTop: 18 }}>
+                          <span className="btn" onClick={() => toggle(p.idx)}>
+                            {isOpen ? "− collapse" : "read case study →"}
+                          </span>
+                        </div>
+                      </div>
+                      <div style={{ gridColumn: "7 / span 6", minHeight: 240 }} className="ph">
+                        <span>{p.title} · 16:10 hero</span>
+                      </div>
+                    </>
+                  )}
+
+                  {/* ── Full case study (in-place unfold) ── */}
+                  {isOpen && (
+                    <div style={{ gridColumn: "1 / span 12", marginTop: 22 }} className="sketch-dash">
+                      <div style={{ padding: "26px 28px" }}>
+                        {/* meta strip */}
+                        <div className="spread" style={{ alignItems: "baseline", marginBottom: 18 }}>
+                          <div className="row gap-16" style={{ alignItems: "baseline" }}>
+                            <span className="label">case study · expanded</span>
+                            <span className="muted small">{p.year} · {p.duration} · {p.role}</span>
+                          </div>
+                          <span className="btn" style={{ fontSize: 12, padding: "4px 10px" }}
+                            onClick={() => toggle(p.idx)}>⌃ collapse</span>
+                        </div>
+
+                        {/* hero image */}
+                        <div className="ph" style={{ height: 320, marginBottom: 24 }}>
+                          <span>{p.title} — full-bleed key visual · 21:9</span>
+                        </div>
+
+                        {/* problem / process / research */}
+                        <div className="grid12" style={{ gap: 24, marginBottom: 24 }}>
+                          <div style={{ gridColumn: "span 4" }}>
+                            <div className="label" style={{ marginBottom: 6 }}>Problem</div>
+                            <div className="sans" style={{ fontSize: 14, lineHeight: 1.55, color: "var(--ink-soft)" }}>{p.problem}</div>
+                          </div>
+                          <div style={{ gridColumn: "span 4" }}>
+                            <div className="label" style={{ marginBottom: 6 }}>Process</div>
+                            <div className="sans" style={{ fontSize: 14, lineHeight: 1.55, color: "var(--ink-soft)" }}>{p.process}</div>
+                          </div>
+                          <div style={{ gridColumn: "span 4" }}>
+                            <div className="label" style={{ marginBottom: 6 }}>Research</div>
+                            <div className="sans" style={{ fontSize: 14, lineHeight: 1.55, color: "var(--ink-soft)" }}>{p.research}</div>
+                          </div>
+                        </div>
+
+                        {/* research artefacts row */}
+                        <div className="row gap-16" style={{ marginBottom: 24 }}>
+                          <div className="ph" style={{ flex: 1, height: 180 }}><span>journey map</span></div>
+                          <div className="ph" style={{ flex: 1, height: 180 }}><span>research synthesis</span></div>
+                          <div className="ph" style={{ flex: 1, height: 180 }}><span>service blueprint</span></div>
+                        </div>
+
+                        {/* wireframes */}
+                        <div className="label" style={{ marginBottom: 10 }}>Wireframes &amp; flows</div>
+                        <div className="row gap-16" style={{ marginBottom: 28 }}>
+                          <div className="ph" style={{ flex: 1, height: 220 }}><span>wireframe · v0.1</span></div>
+                          <div className="ph" style={{ flex: 1, height: 220 }}><span>wireframe · v0.2</span></div>
+                          <div className="ph" style={{ flex: 1, height: 220 }}><span>flow · primary task</span></div>
+                        </div>
+
+                        {/* solution narrative */}
+                        <div className="grid12" style={{ gap: 24, marginBottom: 24 }}>
+                          <div style={{ gridColumn: "span 5" }}>
+                            <div className="label" style={{ marginBottom: 6 }}>Final solution</div>
+                            <div className="display" style={{ fontSize: 24, lineHeight: 1.2, marginBottom: 10 }}>
+                              {p.solution.split("·")[0]}
+                            </div>
+                            <div className="sans" style={{ fontSize: 14, lineHeight: 1.55, color: "var(--ink-soft)" }}>
+                              {p.solution}
+                            </div>
+                          </div>
+                          <div style={{ gridColumn: "span 7" }}>
+                            <div className="ph" style={{ height: 280 }}><span>final UI · key screen</span></div>
+                          </div>
+                        </div>
+
+                        {/* secondary screens */}
+                        <div className="row gap-16" style={{ marginBottom: 28 }}>
+                          <div className="ph" style={{ flex: 1, height: 200 }}><span>screen · empty state</span></div>
+                          <div className="ph" style={{ flex: 1, height: 200 }}><span>screen · primary task</span></div>
+                          <div className="ph" style={{ flex: 1, height: 200 }}><span>screen · edge case</span></div>
+                        </div>
+
+                        {/* outcomes */}
+                        <div className="label" style={{ marginBottom: 10 }}>Outcomes &amp; results</div>
+                        <div className="grid12" style={{ gap: 16, marginBottom: 28 }}>
+                          {p.outcomes.map(([n, l]) => (
+                            <div key={l} style={{ gridColumn: "span 3" }} className="sketch">
+                              <div style={{ padding: "18px 16px" }}>
+                                <div className="display accent-ink" style={{ fontSize: 48, lineHeight: 1 }}>{n}</div>
+                                <div className="label" style={{ marginTop: 8 }}>{l}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* bottom actions */}
+                        <div className="row gap-12">
+                          <span className="btn" onClick={() => toggle(p.idx)}>↑ collapse</span>
+                          <span className="btn" style={{ borderStyle: "dashed" }}>next case →</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* ── PROCESS (from V2 — connected drifting cards) ──── */}
+          <SecRule num="04" title="process" />
+          <div className="row process-row" style={{ alignItems: "center" }}>
+            {[
+              ["Discover",  "listen, frame",     -1.2],
+              ["Define",    "name the problem",   0.8],
+              ["Prototype", "make to think",     -0.8],
+              ["Validate",  "test cheap",         1.4],
+              ["Deliver",   "ship + measure",    -0.6],
+            ].map(([t, sub, rot], i, arr) => (
+              <React.Fragment key={t}>
+                <div
+                  className="sketch"
+                  style={{
+                    flex: 1,
+                    padding: "14px 14px",
+                    background: "var(--paper)",
+                    boxShadow: "6px 6px 0 rgba(0,0,0,0.08)",
+                    transform: `rotate(${rot}deg)`,
+                  }}
+                >
+                  <div className="mono tiny muted">step {i + 1}</div>
+                  <div className="display" style={{ fontSize: 22, marginTop: 6 }}>{t}</div>
+                  <div className="hand small muted" style={{ marginTop: 4 }}>{sub}</div>
+                </div>
+                {i < arr.length - 1 && (
+                  <span className="hand" style={{ padding: "0 4px", fontSize: 22, color: "var(--accent)" }}>→</span>
+                )}
+              </React.Fragment>
+            ))}
+          </div>
+
+          {/* ── CONTACT (from V2 — single big card) ─────────────── */}
+          <SecRule num="05" title="contact" />
+          <div
+            className="sketch"
+            style={{
+              padding: 30,
+              background: "var(--paper)",
+              boxShadow: "6px 6px 0 rgba(0,0,0,0.08)",
+              transform: "rotate(-0.4deg)",
+            }}
+          >
+            <div className="row" style={{ alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 24 }}>
+              <div style={{ flex: 1 }}>
+                <div className="display" style={{ fontSize: 60, lineHeight: 1 }}>
+                  Let's build <span className="display-italic accent-ink">thoughtful</span>
+                  <br />things together.
+                </div>
+                <div className="sans muted" style={{ marginTop: 12, fontSize: 14 }}>
+                  Replies within 48h · open to product, advisory, &amp; long collabs
+                </div>
+              </div>
+              <div className="col gap-12" style={{ minWidth: 280 }}>
+                <span className="btn accent">imane@cordero.studio</span>
+                <span className="btn">linkedin / imanecordero</span>
+                <span className="btn" style={{ borderStyle: "dashed" }}>↓ résumé.pdf</span>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Footer ───────────────────────────────────────────── */}
+          <div className="spread" style={{ marginTop: 40 }}>
+            <span className="hand muted" style={{ fontSize: 18 }}>made with care · 2026</span>
+            <span className="label">↑ top</span>
+          </div>
+        </div>
+      );
+    }
+
+    /* ── Mount ──────────────────────────────────────────────────── */
+    ReactDOM.createRoot(document.getElementById("root")).render(<WireframeV5 />);
+  </script>
+</body>
+</html>
